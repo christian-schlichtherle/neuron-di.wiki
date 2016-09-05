@@ -1,1 +1,1 @@
-Welcome to the neuron-di wiki!
+Welcome to the Neuron DI wiki!
