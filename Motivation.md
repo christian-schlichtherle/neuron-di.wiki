@@ -376,7 +376,7 @@ However, it's more powerful:
         }
 
    ... and call this method where appropriate.
-   Obviously, you could refactor the format string to be a parameter of this
+   Obviously, we could also refactor the format string to be a parameter of this
    factory method. 
 
 2. In Neuron DI, you can bind a synapse method to a function which accepts the
