@@ -368,12 +368,12 @@ However, it's more powerful:
    For example, to define another binding for this parameter, we could simply
    write...
     
-       default Formatter anotherFormatter() {
-           return Incubator
-               .stub(RealFormatter.class)
-               .bind(RealFormatter::getFormat).to("Hi %s!")
-               .breed();
-       }
+        default Formatter anotherFormatter() {
+            return Incubator
+                .stub(RealFormatter.class)
+                .bind(RealFormatter::getFormat).to("Hi %s!")
+                .breed();
+        }
 
    ... and call this method where appropriate.
    Obviously, you could refactor the format string to be a parameter of this
@@ -385,10 +385,10 @@ However, it's more powerful:
    For example, you could write the following to delegate the call to 
    `RealFormatter.getFormat()` to its `toString()` method:
    
-       return Incubator
-           .stub(RealFormatter.class)
-           .bind(RealFormatter::getFormat).to(Object::toString)
-           .breed();
+        return Incubator
+            .stub(RealFormatter.class)
+            .bind(RealFormatter::getFormat).to(Object::toString)
+            .breed();
 
 3. In JSR-330, if you want lazy dependency resolution, you have to implement a 
    `javax.inject.Provider` class. 
