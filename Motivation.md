@@ -379,10 +379,10 @@ However, it's more powerful:
    Obviously, we could also refactor the format string to be a parameter of this
    factory method. 
 
-2. In Neuron DI, you can bind a synapse method to a function which accepts the
+2. In Neuron DI, we  can bind a synapse method to a function which accepts the
    neuron as its parameter.
-   This lets you access the public elements of the neuron class or interface.
-   For example, you could write the following to delegate the call to 
+   This lets us access the public elements of the neuron class or interface.
+   For example, we could write the following to delegate the call to 
    `RealFormatter.getFormat()` to its `toString()` method:
    
         return Incubator
@@ -390,7 +390,7 @@ However, it's more powerful:
             .bind(RealFormatter::getFormat).to(Object::toString)
             .breed();
 
-3. In JSR-330, if you want lazy dependency resolution, you have to implement a 
+3. In JSR-330, if we want lazy dependency resolution, we have to implement a 
    `javax.inject.Provider` class. 
    While it's easy to write and bind a provider, it's clumsy to call its `get()` 
    method in the dependent objects.
