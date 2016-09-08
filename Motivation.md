@@ -360,7 +360,7 @@ When comparing the pimp-my-constructor DSL in Neuron DI to the binding DSL in
 Guice 4, it looks very simple, if not naive at a first glimpse.
 However, it's more powerful:
 
-1. In the Guice example above, you can define at most one binding for the 
+1. In the Guice example above, we can define at most one binding for the 
    `format` parameter of the constructor of the `RealFormatter` class.
    There is no such constraint in the Neuron DI example because the dependency
    is resolved by ordinary Java code which benefits from the context of the 
