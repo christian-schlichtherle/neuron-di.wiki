@@ -80,7 +80,7 @@ class SimpleModule extends AbstractModule {
 
 The first `bind` statement in this example marks the `Greeting` class as a singleton, so Guice will only ever create one instance of it (per module instance, to be exact). As an alternative, you could simply add the @Singleton annotation defined in JSR-330 to the `Greeting` class. Either way, this is just for later comparison with Neuron DI, but not necessary to make the example work.
 
-Finally, we can write some [JUnit] code to see the `Greeting` class in action:
+Finally, we can write some [JUnit] test to see the `Greeting` class in action:
 
 ```java
 public class TestSimpleModule {
