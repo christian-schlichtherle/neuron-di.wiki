@@ -95,7 +95,7 @@ public class TestSimpleModule {
 }
 ```
 
-Here, the test is effectively testing that the `Greeting` class is a singleton and that its instance produces `"Hello world!"`.
+Here, the code is effectively testing that the `Greeting` class is a singleton and that its instance produces `"Hello world!"`.
 
 [Guice]: https://github.com/google/guice
 [JSR-330]: https://jcp.org/en/jsr/detail?id=330
