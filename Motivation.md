@@ -62,8 +62,40 @@ class RealFormatter implements Formatter {
 
 Note the `@Named` annotation on the copy constructor's `format` parameter. In JSR-330, this is called a _qualifier annotation_. But essentially, it's a crutch required by the DI framework in order to discriminate this string from others, so that it can figure the correct string to inject or throw an exception if it can't.
 
-All good now? No, this sucks again because you can generally only _define one binding for one qualifier and type_! DI frameworks generally lack the context to let you configure something like 'when called from here, I want the format to be `Hello %s!` or else `Hi %s!`'.
+All good now? No, this sucks again because you can generally only _define one binding for one qualifier and type_! DI frameworks generally lack the context to let you configure something like 'when called from here, I want the format to be `Hi %s!` or else just `Hello %s!`'.
 
+So far the examples solely depend on JSR-330 annotations (@Inject and @Named). Now let's see how we can define our bindings and have the dependencies resolved using Guice. First, we need to implement the `Module` interface in order to define the dependency bindings. Following best practice again, it looks like this:
+
+```java
+class SimpleModule extends AbstractModule {
+
+    @Override
+    protected void configure() {
+        bind(Greeting.class).in(Singleton.class);
+        bind(Formatter.class).to(RealFormatter.class);
+        bindConstant().annotatedWith(Names.named("format")).to("Hello %s!");
+    }
+}
+```
+
+The first `bind` statement in this example marks the `Greeting` class as a singleton, so Guice will only ever create one instance of it (per module instance, to be exact). As an alternative, you could simply add the @Singleton annotation defined in JSR-330 to the `Greeting` class. Either way, this is just for later comparison with Neuron DI, but not necessary to make the example work.
+
+Finally, we can write some [JUnit] code to see the `Greeting` class in action:
+
+```java
+public class TestSimpleModule {
+
+    @Test
+    public void testSimpleModule() {
+        Injector injector = Guice.createInjector(new SimpleModule());
+        Greeting greeting = injector.getInstance(Greeting.class);
+        assertThat(injector.getInstance(Greeting.class), is(sameInstance(greeting)));
+        assertThat(greeting.message(), is("Hello world!"));
+    }
+}
+```
+
+Here, the test is effectively testing that the `Greeting` class is a singleton and that its instance produces `"Hello world!"`.
 
 [Guice]: https://github.com/google/guice
 [Spring]: https://spring.io
