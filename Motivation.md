@@ -385,7 +385,7 @@ However, it's more powerful:
    For example, we could write the following to delegate the call to 
    `RealFormatter.getFormat()` to its `toString()` method:
    
-        return Incubator
+        Incubator
             .stub(RealFormatter.class)
             .bind(RealFormatter::getFormat).to(Object::toString)
             .breed();
