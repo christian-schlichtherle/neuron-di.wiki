@@ -347,8 +347,8 @@ public class GreetingModuleTest {
 
     @Test
     public void testGreetingModule() {
-        final GreetingModule module = Incubator.breed(GreetingModule.class);
-        final Greeting greeting = module.greeting();
+        GreetingModule module = Incubator.breed(GreetingModule.class);
+        Greeting greeting = module.greeting();
         assertThat(module.greeting(), is(sameInstance(greeting)));
         assertThat(greeting.formatter(), is(instanceOf(RealFormatter.class)));
         assertThat(greeting.formatter(), is(not(sameInstance(greeting.formatter()))));
