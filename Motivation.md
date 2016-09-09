@@ -170,7 +170,7 @@ to the synapse method.
 
 In this example, the formatter gets cached because it's returned by a synapse
 method while the greeting message is not.
-This is not particularly useful, so let's change this:
+This caching strategy is not particularly useful, so let's change it:
  
 ```java
 import static global.namespace.neuron.di.api.CachingStrategy.*;
@@ -277,24 +277,54 @@ the module instance) without any additional annotation or configuration DSL
 statement!
 
 Let's look at these strange looking calls to the `Incubator` class:
-The chain of method calls beginning with `stub(...)` form a statement in the
-pimp-my-constructor DSL to express the construction of an instance of the given 
-neuron class or interface.
-For example, in the `formatter()` method above, calling...
+The chain of method calls beginning with `stub(...)` are statements in the
+binding DSL of Neuron DI which express the construction of an instance of the 
+given neuron class or interface with binding definitions for their synapse 
+methods.
+
+For example, in the `greeting()` method above, when calling...
+
+    return Incubator
+            .stub(Greeting.class)
+            .bind(Greeting::formatter).to(this::formatter)
+            .breed();
+
+... a neuron of the `Greeting` class is constructed where the synapse method
+`Greeting.formatter()` is bound to `GreetingModule.formatter()`.
+So the `GreetingModule.formatter()` method will be called just in time when the 
+`Greeting.formatter()` method is called on the neuron - that's lazy dependency
+resolution!
+
+Note that there is no equivalent expression in our Guice example above.
+To do the same thing, you would have to refactor the Guice code so that the 
+`Greeting` class constructor accepts a parameter of the type 
+`javax.inject.Provider<Formatter>`.
+However, this would be a refactoring solely for the sake of using a DI 
+framework.
+No such refactoring is required with Neuron DI.
+
+Similar, in the `formatter()` method above, when calling...
 
     return Incubator
         .stub(RealFormatter.class)
         .bind(RealFormatter::getFormat).to("Hello %s!")
         .breed();
 
-... is equivalent to calling...
+... a neuron of the `RealFormatter` class is constructed where the synapse 
+method `RealFormatter.getFormat()` is bound to the string literal `"Hello %s!"`.
+In this case, we are skipping lazy dependency resolution because it's simply not
+required.
+Note that no refactoring of the `RealFormatter` class is required to use eager
+or lazy dependency resolution - it's just another overloaded form of the 
+`bind(...).to(...)` statement in the binding DSL!
 
-    return new RealFormatter("Hello %s!");
+In our Guice example, this is equivalent to calling... 
 
-... on the `RealFormatter` class of the JSR-330 example above.
+    new RealFormatter("Hello %s!")
 
-Compared to a regular constructor call, this is admittedly more typing overhead,
-but this investment pays off quickly:
+Compared to a regular constructor call, using a 
+`stub(...).bind(...).to(...).breed()` statement is 
+admittedly more typing overhead, but this investment pays off quickly:
  
 1. All parameters are named like with the builder pattern, except that lambda 
    expressions (method references, to be exact) are used to uniquely identify 
@@ -307,18 +337,8 @@ but this investment pays off quickly:
    which returns an object of an assignable type.
    In case of a supplier or a function, this provides lazy examination of method
    bindings.
-   Furthermore, in case of a function, it's parameter is the breeded neuron.
-   Overall, writing an invocation handler can't get much simpler!
-
-In the `formatter()` method above, the method reference 
-`RealFormatter::getFormat` is used to bind the return value to the string object 
-`"Hello %s!"`.
-In the `greeting()` method above, the method reference `Greeting::formatter` is
-used to bind the return value to the return value of the `formatter()` method.
-Because another method reference is used, the `GreetingModule.formatter()` 
-method will be called just in time when the breeded neuron calls its 
-`Greeting.formatter()` method instead of when the `GreetingModule.greeting()` 
-method is called. 
+   Furthermore, in case of a function, it's parameter is the constructed neuron.
+   Overall, this is a type-safe invocation handler!
 
 Finally, let's write a JUnit test for the greeting module:
 
@@ -339,10 +359,9 @@ public class GreetingModuleTest {
 ```
 
 Note the call to the incubator's `breed(...)` method.
-This is the simplest form of breeding a neuron:
+This is the simplest form of a breeding statement in the binding DSL:
 The `GreetingModule` has no synapse methods, so there is no need to stub 
-anything and hence we can use this abbreviated statement form of the 
-pimp-my-constructor DSL.
+anything and hence we can use this simplified statement.
 
 The rest is straightforward: 
 We check that the `Greeting` neuron is really a singleton within the scope of 
@@ -353,63 +372,6 @@ instead its greeting message gets cached and is `"Hello world!"`.
 That's all there is to the core API of Neuron DI for Java. 
 Now you are all set to write beautiful enterprise applications which benefit 
 from lazy dependency resolution and caching!
-
-## Comparing the pimp-my-constructor DSL
-
-When comparing the pimp-my-constructor DSL in Neuron DI to the binding DSL in 
-Guice 4, it looks very simple, if not naive at a first glimpse.
-However, it's more powerful:
-
-1. In the Guice example above, we can define at most one binding for the 
-   `format` parameter of the constructor of the `RealFormatter` class.
-   There is no such constraint in the Neuron DI example because the dependency
-   is resolved by ordinary Java code which benefits from the context of the 
-   enclosing `GreetingModule` class and its call stack.
-   For example, to define another binding for this parameter, we could simply
-   write...
-    
-        default Formatter anotherFormatter() {
-            return Incubator
-                .stub(RealFormatter.class)
-                .bind(RealFormatter::getFormat).to("Hi %s!")
-                .breed();
-        }
-
-   ... and call this method where appropriate.
-   Obviously, we could also refactor the format string to be a parameter of this
-   factory method. 
-
-2. In Neuron DI, we  can bind a synapse method to a function which accepts the
-   neuron as its parameter.
-   This lets us access the public elements of the neuron class or interface.
-   For example, we could write the following to delegate the call to 
-   `RealFormatter.getFormat()` to its `toString()` method:
-   
-        Incubator
-            .stub(RealFormatter.class)
-            .bind(RealFormatter::getFormat).to(Object::toString)
-            .breed();
-
-3. In JSR-330, if we want lazy dependency resolution, we have to implement a 
-   `javax.inject.Provider` class. 
-   While it's easy to write and bind a provider, it's clumsy to call its `get()` 
-   method in the dependent objects.
-   More importantly, in Guice a provider has no idea of its associated injection 
-   point nor its calling context - these are the same constraints as for 
-   qualifier annotations.
-   In comparison, there is no visible difference for a neuron as to whether the 
-   binding definition statement `bind(...).to(...)` for a synapse method uses an 
-   object, a supplier or a function because all dependency resolution is 
-   inherently lazy.
-   Furthermore, a binding definition is a pair of lambda expressions with full
-   access to the enclosing module object and the stack trace as their calling 
-   context. 
-
-All in all, these features alleviate the need for qualifier annotations and 
-provider classes.
-Furthermore, conscious caching of resolved dependencies and computation results
-can significantly reduce the need for scope annotations, at least it can make 
-the `@Singleton` annotation redundant as shown in the Neuron DI example above.
 
 [Guice]: https://github.com/google/guice
 [Guice User Guide]: https://github.com/google/guice/wiki
