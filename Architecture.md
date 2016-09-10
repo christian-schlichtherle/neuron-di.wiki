@@ -50,19 +50,9 @@ As a result, for each neuron class or interface at most one proxy class is
 generated and is made eligible for garbage collection as soon as the neuron
 class or interface becomes eligible for garbage collection.
 
-The overhead of calling a generated method is below the signal noise induced by
-the garbage collection, so it's negligible.
-
-As of version 1.2, the overhead of constructing a proxy method is a factor in 
-the hundreds, depending some parameters.
-While this is considerable, there is still room for improvement:
-In a future version, the results of reflectively scanning a neuron class or 
-interface for synapse methods could be cached when constructing a proxy instance
-for the first time so that reflection is not needed anymore for subsequent 
-constructions.
-This should significantly reduce the construction overhead factor.
-
-For the time being, because of the construction overhead factor, model classes
-should probably not be annotated with `@Neuron`.
-OTOH, frameworks like Hibernate apply similar approaches, so probably you don't 
-need to bother about this.
+Note that some small, albeit noticeable overhead is incurred when constructing 
+and calling neurons.
+Therefore, it's not recommended to annotate performance critical classes with 
+`@Neuron`, e.g. model classes of the business domain.
+OTOH, frameworks like Hibernate work similar to Neuron DI and do this all the 
+time, so probably you shouldn't bother about the performance penalty too much.
