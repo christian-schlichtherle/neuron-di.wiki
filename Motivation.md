@@ -115,12 +115,10 @@ Next, let's see how to simplify this using Neuron DI standalone.
 
 ## The cure: DI with Neuron DI
 
-First, for using the Java API, you need to import two packages:
+First, for using the Neuron DI for Java API, you need to import two packages:
 
-```java
-import global.namespace.neuron.di.api.*;
-import global.namespace.neuron.di.api.java.*;
-```
+    import global.namespace.neuron.di.api.*;
+    import global.namespace.neuron.di.api.java.*;
 
 Let's see how `Greeting` and `Formatter` could look using Neuron DI:
 
@@ -128,6 +126,7 @@ Let's see how `Greeting` and `Formatter` could look using Neuron DI:
 @Neuron
 interface Greeting {
 
+    @Caching
     default String message() { return formatter().format("world"); }
 
     Formatter formatter();
@@ -161,62 +160,26 @@ return type have to be annoted with `@Neuron`.
 In this example, the return type is `Formatter`, which is an ordinary 
 (non-neuron) interface. 
 
-In order to avoid repetitive dependency resolution, a caching strategy is 
-automatically applied to the return value of any synapse method.
-By default, the thread-safe caching strategy is applied, which is equivalent to
-Scala's `lazy val` declaration.
-You can configure another caching strategy by adding the `@Caching` annotation 
-to the synapse method. 
+In order to avoid repetitive dependency resolution, a caching strategy can be 
+applied to the return value of synapse methods or any other method which is
+non-static, non-final, non-private, non-void and parameterless.
+When the `@Caching` annotation is applied to such a method, then one of four 
+caching strategies get applied:
+The default caching strategy is thread-safe, which is equivalent to Scala's 
+`lazy val` declaration.
+You can configure another caching strategy by changing the value of the 
+`@Caching` annotation. 
 
-In this example, the formatter gets cached because it's returned by a synapse
-method while the greeting message is not.
-This caching strategy is not particularly useful, so let's change it:
- 
-```java
-import static global.namespace.neuron.di.api.CachingStrategy.*;
+In this example, the formatter doesn't get cached, but because the greeting 
+message gets cached instead, the formatter needs to be resolved exactly only 
+once.
 
-@Neuron
-interface Greeting {
-
-    @Caching(THREAD_SAFE)
-    default String message() { return formatter().format("world"); }
-
-    @Caching(DISABLED)
-    Formatter formatter();
-}
-```
-
-Now the formatter doesn't get cached, but because the greeting message gets 
-cached instead, the formatter needs to be resolved exactly only once.
-Note that the `@Caching` annotation can be applied to any non-static, non-final, 
-non-private, parameterless method, too!
-
-Alternatively, you could refactor this code to:
-
-```java
-import static global.namespace.neuron.di.api.CachingStrategy.*;
-
-@Neuron(cachingStrategy = DISABLED)
-interface Greeting {
-
-    @Caching(THREAD_SAFE)
-    default String message() { return formatter().format("world"); }
-
-    Formatter formatter();
-}
-```
-
-Note that the caching strategy defined on the `@Neuron` annotation exactly only
-applies to synapse methods without a `@Caching` annotation - `formatter()` in 
-this example.
-
-In all three versions of the `Greeting` class, using the `@Neuron` annotation
-saves us from writing a field and a copy constructor or a private field (which 
-is bad for testing).
+Using the `@Neuron` annotation saves us from writing a field and a copy 
+constructor or a private field (which is bad for testing).
 The interface design also turns `Greeting` into a mix-in, which adds more 
 options for reuse.
 
-We still need an implementation of the `Formatter` class, however.
+We still need an implementation of the `Formatter` class.
 For simplicity, we could use exactly the same `RealFormatter` class from the 
 JSR-330 example above.
 However, let's go all the way and turn it into another neuron interface:
@@ -230,13 +193,14 @@ interface RealFormatter extends Formatter {
         return String.format(getFormat(), (Object[]) args);
     }
 
+    @Caching
     String getFormat();
 }
 ```
 
 The same principles apply here, so it should not surprise you that the string 
 dependency returned by the synapse method `getFormat()` gets resolved lazily and
-at most once.
+cached for subsequent use.
 Again, this saves us from writing a field and a copy constructor or a private
 field and fosters reuse by applying the mix-in pattern.
 
@@ -270,8 +234,8 @@ interface GreetingModule {
 
 This is the equivalent to a Guice module, except that there are absolutely no
 type or annotation requirements!
-In this example however, the `@Neuron` annotation was applied so that we can 
-apply the `@Caching` annotation to the `greeting()` method.
+In this example, the `@Neuron` annotation was solely applied in order to be able
+to apply the `@Caching` annotation to the `greeting()` method.
 This makes the returned greeting effectively a singleton (within the scope of 
 the module instance) without any additional annotation or configuration DSL 
 statement!

@@ -14,8 +14,8 @@ an exception.
 
 In order to avoid repetitive dependency resolution, different caching strategies
 can be applied.
-By default, the thread-safe caching strategy is applied, which is equivalent to
-Scala's `lazy val` declaration.
+By default, the `@Caching` annotation applies the thread-safe caching strategy, 
+which is equivalent to Scala's `lazy val` declaration.
 
 ## Neuron DI integrates seamlessly
 
