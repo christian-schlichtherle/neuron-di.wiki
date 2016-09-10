@@ -89,7 +89,7 @@ To apply caching, you would also have to write a copy constructor or a field to
 hold the resolved dependency or, when applying lazy resolution, a provider 
 thereof.
 Again, you couldn't even do that with an interface.
-Regardless, this would be cumbersome and error-prone, so Neuron DI provides a 
+Regardless, this may be cumbersome and error-prone, so Neuron DI provides a
 simple, yet complete binding DSL to simplify this.
 
 Consider the following non-functional interface for example:
@@ -165,7 +165,7 @@ breeded instead, you could write the following:
             .breed();
 
 Note that there is no lambda expression in the `.to(...)` calls anymore.
-Note also that you do not have to change the `Temperature` interface to alter 
+Note also that we did do not have to change the `Temperature` interface to alter 
 the behavior!
 
 Finally, lets write a test for the `AprilWeatherStation`:
