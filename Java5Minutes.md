@@ -75,8 +75,8 @@ Now we can create and test a fixed clock module like this:
 
 For [functional interfaces](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html),
 you can use a lambda expression, a method reference or a constructor reference 
-as defined by the [Java Language Specification], section 
-9.8&nbsp;"Functional Interfaces", in order to implement them.
+as defined by the [Java Language Specification], section&nbsp;9.8 
+"Functional&nbsp;Interfaces", in order to implement them.
 In the example above, the method `FixedClockModule.clock()` defines a binding
 for the `Clock` interface using the lambda expression `() -> new Date(0)` to
 implement the fixed clock.
