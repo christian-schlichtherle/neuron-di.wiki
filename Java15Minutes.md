@@ -1,4 +1,4 @@
-# Neuron DI for Java in 5 minutes
+# Neuron DI for Java in 15 minutes
 
 First, import the Neuron DI for Java API:
 
