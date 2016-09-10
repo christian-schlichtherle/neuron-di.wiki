@@ -1,4 +1,4 @@
-# Neuron DI for Scala in 5 minutes
+# Neuron DI for Scala in 15 minutes
 
 ## First, a grain of salt
 
