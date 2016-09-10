@@ -25,7 +25,7 @@ This issue should be resolved in a future version of Neuron DI or Scala.
 
 First, import the Neuron DI for Scala API:
 
-    import global.namespace.neuron.di.api.scala.*;
+    import global.namespace.neuron.di.api.scala._
 
 Now, given the following clock interface...
 

@@ -2,7 +2,6 @@
 
 First, import the Neuron DI for Java API:
 
-    import global.namespace.neuron.di.api.*;
     import global.namespace.neuron.di.api.java.*;
 
 Now, given the following clock interface...
