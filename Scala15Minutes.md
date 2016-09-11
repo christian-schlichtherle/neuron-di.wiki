@@ -137,9 +137,11 @@ abstract class AprilWeatherStation extends WeatherStation {
 
   def temperature: Temperature = Incubator
     .stub[Temperature]
-    .bind(_.value).to(ThreadLocalRandom.current.nextDouble(5D, 25D))
+    .bind(_.value).to(temperatureValue)
     .bind(_.unit).to("˚ Celsius")
     .breed
+
+  def temperatureValue: Double = ThreadLocalRandom.current.nextDouble(5D, 25D)
 }
 ```
 
@@ -149,29 +151,29 @@ By default, Neuron DI will simply return a `new Date`, which is exactly what
 a clock needs to do.
 We have already taken advantage of this feature in the `ClockModule` above.
 
-In the default implementation of the `temperature` method, we're breeding a
+In the implementation of the `temperature` method, we're breeding a
 neuron of the type `Temperature` where its `value` method is bound to a by-name
-parameter which computes a random temperature between 5˚ and 25˚ Celsius
-inclusive/exclusive.
+parameter which calls `temperatureValue` to compute a random temperature 
+between 5˚ and 25˚ Celsius inclusive/exclusive.
 Also, the `unit` method is bound to a by-name parameter yielding the string
 literal `"˚ Celsius"`.
 
 Because of the `@Caching` annotations, the behavior is that any `Temperature`
 instance will compute a random temperature just in time upon the first call to
-its `value()` method and cache it for subsequent calls.
+its `value` method and cache it for subsequent calls.
 If you wanted the temperature to be computed when the temperature neuron is
 breeded instead, you could write the following:
 
     def temperature: Temperature = {
-      val temperature = ThreadLocalRandom.current.nextDouble(5D, 25D)
+      val value = temperatureValue
       Incubator
         .stub[Temperature]
-        .bind(_.value).to(temperature)
+        .bind(_.value).to(value)
         .bind(_.unit).to("˚ Celsius")
         .breed
     }
 
-Note that the by-name parameter of the `to(temperature)` statement is now
+Note that the by-name parameter of the `to(value)` statement is now
 precomputed.
 Note also that we did not have to change the `Temperature` interface to alter
 the behavior!
@@ -194,7 +196,7 @@ because we want the `@Caching` annotations to be considered and we want `now`
 to return a `new Date` on each call.
 However, we don't need to stub anything and so we don't need to write an
 `Incubator.stub[...].bind(...).to(...)...breed` statement and can use its
-simplified form `Incubator.breed[AprilWeatherStation]` instead.
+simplified form `Incubator.breed[...]` instead.
 
 That's it, now you are ready to master the Neuron DI for Java API!
 
