@@ -190,7 +190,7 @@ because we want the `@Caching` annotations to be considered and we want `now()`
 to return a `new Date()` on each call.
 However, we don't need to stub anything and so we don't need to write an 
 `Incubator.stub(...).bind(...).to(...)...breed()` statement and can use its 
-simplified form `Incubator.breed(AprilWeatherStation.class)` instead. 
+simplified form `Incubator.breed(...)` instead. 
 
 That's it, now you are ready to master the Neuron DI for Java API!
 
