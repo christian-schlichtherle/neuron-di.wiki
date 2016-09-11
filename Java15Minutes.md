@@ -132,9 +132,13 @@ interface AprilWeatherStation extends WeatherStation {
     default Temperature temperature() {
         return Incubator
                 .stub(Temperature.class)
-                .bind(Temperature::value).to(() -> ThreadLocalRandom.current().nextDouble(5D, 25D))
+                .bind(Temperature::value).to(this::temperatureValue)
                 .bind(Temperature::unit).to("˚ Celsius")
                 .breed();
+    }
+
+    default double temperatureValue() {
+        return ThreadLocalRandom.current().nextDouble(5D, 25D);
     }
 }
 ```
@@ -146,8 +150,8 @@ a clock needs to do.
 We have already taken advantage of this feature in the `ClockModule` above.
 
 In the default implementation of the `temperature()` method, we're breeding a 
-neuron of the type `Temperature` where its `value()` method is bound to a lambda
-expression which computes a random temperature between 5˚ and 25˚ Celsius 
+neuron of the type `Temperature` where its `value()` method is bound to the 
+`temperatureValue()` method which computes a random temperature between 5˚ and 25˚ Celsius 
 inclusive/exclusive.
 Also, the `unit()` method is bound to the string literal `"˚ Celsius"`.
 
@@ -159,7 +163,7 @@ breeded instead, you could write the following:
 
     return Incubator
             .stub(Temperature.class)
-            .bind(Temperature::value).to(ThreadLocalRandom.current().nextDouble(5D, 25D))
+            .bind(Temperature::value).to(temperatureValue())
             .bind(Temperature::unit).to("˚ Celsius")
             .breed();
 
