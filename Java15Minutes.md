@@ -168,7 +168,7 @@ breeded instead, you could write the following:
             .breed();
 
 Note that there is no lambda expression in the `.to(...)` calls anymore.
-Note also that we did do not have to change the `Temperature` interface to alter 
+Note also that we did not have to change the `Temperature` interface to alter 
 the behavior!
 
 Finally, lets write a test for the `AprilWeatherStation`:
@@ -176,8 +176,8 @@ Finally, lets write a test for the `AprilWeatherStation`:
     WeatherStation station = Incubator.breed(AprilWeatherStation.class);
     assert station.now() != station.now();
     assert new Date().compareTo(station.now()) <= 0;
-    assert station.temperature() != station.temperature();
     WeatherStation.Temperature temperature = station.temperature();
+    assert temperature != station.temperature();
     assert temperature.value() == temperature.value();
     assert temperature.value() >= 5D;
     assert temperature.value() < 25D;
