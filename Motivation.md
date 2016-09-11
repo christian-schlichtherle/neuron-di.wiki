@@ -115,9 +115,9 @@ Next, let's see how to simplify this using Neuron DI standalone.
 
 ## The cure: DI with Neuron DI
 
-First, for using the Neuron DI for Java API, you need to import two packages:
+First, import the Neuron DI for Java API:
 
-    import global.namespace.neuron.di.api.java.*;
+    import global.namespace.neuron.di.java.*;
 
 Let's see how `Greeting` and `Formatter` could look using Neuron DI:
 
