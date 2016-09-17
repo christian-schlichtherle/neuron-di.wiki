@@ -1,5 +1,5 @@
-+ [Home](Home)
-+ [Motivation](Motivation)
++ [[Home]]
++ [[Motivation]]
 + Getting Started in 15 Minutes
     + [Neuron DI for Java](Java15Minutes)
     + [Neuron DI for Scala](Scala15Minutes)
