@@ -29,11 +29,10 @@ trait Clock {
 A class or trait annotated with `@Neuron` is called a "neuron class" or 
 "neuron trait". 
 The annotation signals that the neuron class or trait is subject to 
-dependency injection using the `Incubator` class.
+dependency injection using the `Incubator` class (see below).
 Within a neuron class or trait, any abstract, parameterless method or value is 
 called a "synapse method" or "synapse value".
 No special annotation is required for synapse methods or values, however. 
-
 Synapse methods are the injection points in Neuron DI, so the incubator will 
 resolve and return an instance of the return type when the method is called.
 As an implication of this design, all dependency resolution is inherently lazy.

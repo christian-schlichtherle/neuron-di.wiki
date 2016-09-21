@@ -124,6 +124,101 @@ Note also that `testGreeting()` and `testFormatter()` are almost identical, exce
 This is because `GuiceGreeting.greeting(String)` just forwards its parameter to `Formatter.format(String[])`. 
 In practice, this should be different or otherwise you wouldn't need the whole class.
 
+## Neuron DI @ Guice
+
+Now let's see how we can combine Guice with Neuron DI.
+First, you need to import the following:
+
+    import global.namespace.neuron.di.guice.java.*;
+
+Thanks to interface segregation in the design of this example, the `Greeting` and `Formatter` interfaces don't have to 
+change, only their implementations do.
+So here's the implementation of the `Greeting` interface using Neuron DI:
+
+```java
+@Neuron
+interface NeuronGreeting extends Greeting {
+
+    @Caching
+    Formatter getFormatter();
+
+    default String message(String entity) { return getFormatter().format(entity); }
+}
+```
+
+The most notable difference to the `GuiceGreeting` class is that `NeuronGreeting` is actually an interface:
+This improves its reusability because now you can mix-in `NeuronGreeting` to (non-final) classes.
+Note that this is not a requirement though: `NeuronGreeting` could just be an (abstract) class as well.
+In comparison, injection into interfaces is not possible with Guice (or any other JSR-330 implementation) because in 
+Java 8, interfaces can have no fields, hence no state and hence constructor and method injection are not applicable, 
+either.  
+
+Let's have a closer look at the two annotations:
+ 
+A class or interface annotated with `@Neuron` is called a "neuron class" or "neuron interface". 
+The annotation signals that the neuron class or interface is subject to dependency injection.
+Within a neuron class or interface , any abstract, parameterless method is called a "synapse method".
+No special annotation is required for synapse methods, however, so `getFormatter()` would be a synapse method even if it 
+did not have the `@Caching` annotation. 
+Synapse methods are the injection points in Neuron DI, so Neuron DI will resolve and return an instance of the return 
+type when the method is called.
+As an implication of this design, all dependency resolution is inherently lazy.
+
+A method annotated with `@Caching` can only exist in a neuron class or interface.
+The annotation signals that the method is subject to a caching strategy.
+If there is no parameter, the applied caching strategy is thread-safe (which is equivalent to a `lazy val` declaration 
+in Scala).
+Note that the annotation is not only applicable to synapse methods:
+In fact, it can be applied to any non-static, non-private, non-final, non-void and parameterless method!
+
+Next, let's look at the implementation of the `Formatter` interface:
+ 
+```java
+@Neuron
+interface NeuronFormatter extends Formatter {
+
+    @Caching
+    @Named("format")
+    String getFormat();
+
+    @Override
+    default String format(Object... args) { return String.format(getFormat(), (Object[]) args); }
+}
+```
+
+This should not surprise you anymore:
+Again, `NeuronFormatter` is an interface because it allows us to use it as a mix-in.
+Just as before, the `@Neuron` and `@Caching` annotations are applied to signal that Neuron DI should take care of lazy 
+dependency resolution and caching.
+The only notable difference is the usage of the `@Named("format")` annotation on the synapse method `getFormat()`.
+The use case for this annotation is exactly the same as with `GuiceFormatter`, though:
+It discriminates the returned string from any other injectable string.
+
+Next, let's look at the changes required in the Guice module:
+
+```java
+class NeuronGreetingModule extends NeuronModule {
+
+    @Override
+    protected void configure() {
+        bind(Greeting.class).to(NeuronGreeting.class).in(Singleton.class);
+        bind(Formatter.class).to(NeuronFormatter.class);
+        bindConstantNamed("format").to("Hello %s!");
+        bindNeurons(NeuronGreeting.class, NeuronFormatter.class);
+    }
+}
+```
+
+Finally, we can add another test for the `NeuronGreetingModule`:
+
+```java
+public class NeuronGreetingModuleTest extends GreetingModuleTest {
+
+    @Override
+    protected Module module() { return new NeuronGreetingModule(); }
+}
+```
+
 [1]: https://github.com/google/guice
 [2]: https://github.com/google/guice/wiki
 [3]: CoreJava15Minutes

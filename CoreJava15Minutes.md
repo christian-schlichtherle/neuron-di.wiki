@@ -18,11 +18,10 @@ interface Clock {
 A class or interface annotated with `@Neuron` is called a "neuron class" or 
 "neuron interface". 
 The annotation signals that the neuron class or interface is subject to 
-dependency injection using the `Incubator` class.
+dependency injection using the `Incubator` class (see below).
 Within a neuron class or interface , any abstract, parameterless method is 
 called a "synapse method".
 No special annotation is required for synapse methods, however. 
-
 Synapse methods are the injection points in Neuron DI, so the incubator will 
 resolve and return an instance of the return type when the method is called.
 As an implication of this design, all dependency resolution is inherently lazy.
