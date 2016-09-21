@@ -103,14 +103,14 @@ public abstract class GreetingModuleTest {
     public void testGreeting() {
         final Greeting greeting = getInstance(Greeting.class);
         assertThat(getInstance(Greeting.class), is(sameInstance(greeting)));
-        assertThat(greeting.message("Christian"), is("Hello Christian!"));
+        assertThat(greeting.message("world"), is("Hello world!"));
     }
 
     @Test
     public void testFormatter() {
         final Formatter formatter = getInstance(Formatter.class);
         assertThat(getInstance(Formatter.class), is(not(sameInstance(formatter))));
-        assertThat(formatter.format("Christian"), is("Hello Christian!"));
+        assertThat(formatter.format("world"), is("Hello world!"));
     }
 }
 ```
@@ -120,8 +120,8 @@ the `Greeting` and `Formatter` interfaces.
 In practice, you might want to write a unit test for `GuiceGreeting` and `GuiceFormatter` instead and skip testing the 
 `GuiceGreetingModule`.
 
-Note also that `testGreeting()` and `testFormatter()` are almost identical, except for the scopes.
-This is because `GuiceGreeting.greeting(String)` just forwards its parameter to `Formatter.format(String[])`. 
+Note also that the two test cases are almost identical, except for the scopes.
+This is because `GuiceGreeting.greeting(String)` just forwards its parameter to `Formatter.format(Object[])`. 
 In practice, this should be different or otherwise you wouldn't need the whole class.
 
 ## Neuron DI @ Guice
@@ -154,10 +154,9 @@ Java 8, interfaces can have no fields, hence no state and hence constructor and 
 either.  
 
 Let's have a closer look at the two annotations:
- 
 A class or interface annotated with `@Neuron` is called a "neuron class" or "neuron interface". 
 The annotation signals that the neuron class or interface is subject to dependency injection.
-Within a neuron class or interface , any abstract, parameterless method is called a "synapse method".
+Within a neuron class or interface, any abstract, parameterless method is called a "synapse method".
 No special annotation is required for synapse methods, however, so `getFormatter()` would be a synapse method even if it 
 did not have the `@Caching` annotation. 
 Synapse methods are the injection points in Neuron DI, so Neuron DI will resolve and return an instance of the return 
@@ -210,7 +209,7 @@ class NeuronGreetingModule extends NeuronModule {
 
 Note the call to the method `bindNeurons`:
 Unfortunately, as of Guice 4.1.0, you cannot extend it with custom just-in-time bindings, so we have to explicitly 
-bind our Neuron classes and interfaces using a method like this. 
+bind our Neuron classes and interfaces using a statement like this. 
 Without this call, Guice would not know how to create instances of the neuron interfaces `NeuronGreeting` and 
 `NeuronFormatter` at runtime.
 Removing this call results in the following exception when creating the Guice `Injector` in the `GreetingModuleTest`:
