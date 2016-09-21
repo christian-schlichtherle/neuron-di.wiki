@@ -190,9 +190,8 @@ This should not surprise you anymore:
 Again, `NeuronFormatter` is an interface because it allows us to use it as a mix-in.
 Just as before, the `@Neuron` and `@Caching` annotations are applied to signal that Neuron DI should take care of lazy 
 dependency resolution and caching.
-The only notable difference is the usage of the `@Named("format")` annotation on the synapse method `getFormat()`.
-The use case for this annotation is exactly the same as with `GuiceFormatter`, though:
-It discriminates the returned string from any other injectable string.
+The only notable difference is the usage of the `@Named("format")` annotation on the synapse method `getFormat()` 
+instead of the private field `GuiceFormatter.format`.
 
 Next, let's look at the changes required in the Guice module:
 
@@ -207,6 +206,31 @@ class NeuronGreetingModule extends NeuronModule {
         bindNeurons(NeuronGreeting.class, NeuronFormatter.class);
     }
 }
+```
+
+Note the call to the method `bindNeurons`:
+Unfortunately, as of Guice 4.1.0, you cannot extend it with custom just-in-time bindings, so we have to explicitly 
+bind our Neuron classes and interfaces using a method like this. 
+Without this call, Guice would not know how to create instances of the neuron interfaces `NeuronGreeting` and 
+`NeuronFormatter` at runtime.
+Removing this call results in the following exception when creating the Guice `Injector` in the `GreetingModuleTest`:
+
+```java
+com.google.inject.CreationException: Guice creation errors:
+
+1) No implementation for global.namespace.neuron.di.guice.java.test.NeuronGreeting was bound.
+  at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:28)
+
+2) No implementation for global.namespace.neuron.di.guice.java.test.NeuronFormatter was bound.
+  at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:29)
+
+2 errors
+
+	at com.google.inject.internal.Errors.throwCreationExceptionIfErrorsExist(Errors.java:435)
+	at com.google.inject.internal.InternalInjectorCreator.initializeStatically(InternalInjectorCreator.java:154)
+	at com.google.inject.internal.InternalInjectorCreator.build(InternalInjectorCreator.java:106)
+	at com.google.inject.Guice.createInjector(Guice.java:95)
+...
 ```
 
 Finally, we can add another test for the `NeuronGreetingModule`:
