@@ -233,7 +233,7 @@ com.google.inject.CreationException: Guice creation errors:
 ...
 ```
 
-Finally, we can add another test for the `NeuronGreetingModule`:
+Finally, we can test the `NeuronGreetingModule`:
 
 ```java
 public class NeuronGreetingModuleTest extends GreetingModuleTest {
@@ -247,6 +247,3 @@ public class NeuronGreetingModuleTest extends GreetingModuleTest {
 [2]: https://github.com/google/guice/wiki
 [3]: CoreJava15Minutes
 [4]: https://jcp.org/en/jsr/detail?id=330
-
-[?]: https://junit.org/junit4/
-[??]: https://github.com/junit-team/junit4/wiki
