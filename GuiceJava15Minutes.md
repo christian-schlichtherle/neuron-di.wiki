@@ -102,15 +102,15 @@ public abstract class GreetingModuleTest {
     @Test
     public void testGreeting() {
         final Greeting greeting = getInstance(Greeting.class);
-        assertThat(getInstance(Greeting.class), is(sameInstance(greeting)));
         assertThat(greeting.message("world"), is("Hello world!"));
+        assertThat(getInstance(Greeting.class), is(sameInstance(greeting)));
     }
 
     @Test
     public void testFormatter() {
         final Formatter formatter = getInstance(Formatter.class);
-        assertThat(getInstance(Formatter.class), is(not(sameInstance(formatter))));
         assertThat(formatter.format("world"), is("Hello world!"));
+        assertThat(getInstance(Formatter.class), is(not(sameInstance(formatter))));
     }
 }
 ```

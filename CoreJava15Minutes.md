@@ -30,7 +30,7 @@ Considering the example again, you can create and test a clock like this:
 
     Clock clock = Incubator.breed(Clock.class);
     assert clock.now() != clock.now();
-    assert new Date().compareTo(clock.now()) <= 0;
+    assert clock.now().compareTo(new Date()) <= 0;
 
 Note that we don't have to implement `Clock`!
 When breeding an instance, the `Incubator` will introspect the given class or 
@@ -64,7 +64,7 @@ Now you can get and test the singleton clock from the module like this:
 
     ClockModule module = Incubator.breed(ClockModule.class);
     Clock clock = module.clock();
-    assert module.clock() == module;
+    assert clock == module.clock();
     assert clock.now() != clock.now();
     assert new Date().compareTo(clock.now()) <= 0;
 
@@ -97,9 +97,9 @@ Now we can create and test a fixed clock module like this:
 
     ClockModule module = Incubator.breed(FixedClockModule.class);
     Clock clock = module.clock();
-    assert module.clock() == clock;
+    assert clock == module.clock();
     assert clock.now() != clock.now();
-    assert new Date(0).equals(clock.now());
+    assert clock.now().equals(new Date(0));
 
 ## The Neuron Binding DSL
 

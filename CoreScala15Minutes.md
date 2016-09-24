@@ -42,7 +42,7 @@ ScalaTest matchers):
 
     val clock = Incubator.breed[Clock]
     clock.now should not be theSameInstanceAs(clock.now)
-    new Date should be <= clock.now
+    clock.now should be <= new Date
 
 Note that we don't have to implement `Clock`!
 When breeding an instance, the `Incubator` will introspect the given class or 
@@ -75,9 +75,9 @@ Now you can get and test the singleton clock from the module like this:
 
     val module = Incubator.breed[ClockModule]
     val clock = module.clock
-    module.clock should be theSameInstanceAs clock
+    clock should be theSameInstanceAs module.clock
     clock.now should not be theSameInstanceAs(clock.now)
-    new Date should be <= clock.now
+    clock.now should be <= new Date
 
 Again, when breeding a `ClockModule`, the incubator figures that it's a neuron
 trait and lazily calls itself when the `clock` value is accessed for the 
@@ -87,7 +87,7 @@ Any subsequent access will yield the cached instance.
 For testing purposes, you may want to fix the singleton clock like this:
 
 ```scala
-class FixedClockModule extends ClockModule {
+object FixedClockModule extends ClockModule {
 
   lazy val clock: Clock = new Clock {
     def now: Date = new Date(0)
@@ -100,11 +100,10 @@ incubator isn't required at all.
 
 Now we can create and test a fixed clock module like this:
 
-    val module = new FixedClockModule
-    val clock = module.clock
-    module.clock should be theSameInstanceAs clock
+    val clock = FixedClockModule.clock
+    clock should be theSameInstanceAs FixedClockModule.clock
     clock.now should not be theSameInstanceAs(clock.now)
-    new Date(0) shouldBe clock.now
+    clock.now shouldBe new Date(0)
 
 ## The Neuron Binding DSL
 
