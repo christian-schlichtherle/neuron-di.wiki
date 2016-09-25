@@ -1,6 +1,15 @@
 # Getting Started with Neuron DI for Java in 15 minutes
 
-First, import the Neuron DI for Java API:
+Assuming a system property is defined for `neuron-di.version` (see [releases]), you need to add the following Maven 
+coordinates to your build:
+
+    <dependency>
+        <groupId>global.namespace.neuron-di</groupId>
+        <artifactId>neuron-di</artifactId>
+        <version>${neuron-di.version}</version>
+    </dependency>
+
+Next, import the Neuron DI API:
 
     import global.namespace.neuron.di.java.*;
 
@@ -222,4 +231,5 @@ breeding statement `Incubator.breed(*)` instead of the stubbing statement
 
 That's it, now you are ready to master the Neuron DI for Java API!
 
+[Releases]: https://github.com/christian-schlichtherle/neuron-di/releases
 [Java Language Specification]: https://docs.oracle.com/javase/specs

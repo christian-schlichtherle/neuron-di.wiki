@@ -126,8 +126,17 @@ In practice, this should be different or otherwise you wouldn't need the whole c
 
 ## Neuron DI @ Guice
 
-Now let's see how we can combine Guice with Neuron DI.
-First, you need to import the following:
+Now let's see how we can extend Guice with Neuron DI.
+Assuming a system property is defined for `neuron-di.version` (see [releases]), you need to add the following Maven 
+coordinates to your build:
+
+    <dependency>
+        <groupId>global.namespace.neuron-di</groupId>
+        <artifactId>neuron-di-guice</artifactId>
+        <version>${neuron-di.version}</version>
+    </dependency>
+
+Next, import the Neuron DI @ Guice API:
 
     import global.namespace.neuron.di.guice.java.*;
 

@@ -11,7 +11,16 @@ For more information, please refer to the documentation for
 
 ## Ok, got it, let's go on
 
-First, import the Neuron DI for Scala API:
+Assuming a system property is defined for `neuron-di.version` (see [releases]) and `scala.compat.version`, you need to 
+add the following Maven coordinates to your build:
+
+    <dependency>
+        <groupId>global.namespace.neuron-di</groupId>
+        <artifactId>neuron-di-scala_${scala.compat.version}</artifactId>
+        <version>${neuron-di.version}</version>
+    </dependency>
+
+Next, import the Neuron DI for Scala API:
 
     import global.namespace.neuron.di.scala._
 
