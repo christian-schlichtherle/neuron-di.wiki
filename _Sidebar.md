@@ -1,5 +1,6 @@
 + [[Home]]
 + [[Motivation]]
++ [Neuron DI KeyNote](https://www.icloud.com/keynote/0CU91Z2nxUEoWxZDzn4EPKv5g#Neuron_DI)
 + Getting Started in 15 Minutes
     + [Neuron DI for Java](CoreJava15Minutes)
     + [Neuron DI for Scala](CoreScala15Minutes)
