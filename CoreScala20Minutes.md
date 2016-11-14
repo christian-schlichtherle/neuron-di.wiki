@@ -1,4 +1,4 @@
-# Getting Started with Neuron DI for Scala in 20 minutes
+# Neuron DI for Scala in 20 minutes
 
 ## Macro Paradise
 
