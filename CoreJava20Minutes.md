@@ -1,4 +1,4 @@
-# Getting Started with Neuron DI for Java in 15 minutes
+# Getting Started with Neuron DI for Java in 20 minutes
 
 Assuming a system property is defined for `neuron-di.version` (see [releases]), you need to add the following Maven 
 coordinates to your build:

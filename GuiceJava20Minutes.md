@@ -1,4 +1,4 @@
-# Getting Started with Neuron DI @ Guice for Java in 15 Minutes
+# Getting Started with Neuron DI @ Guice for Java in 20 Minutes
 
 This tutorial explains how to use Neuron DI @ Guice for Java.
 It is assumed that you are already familiar with [Guice][1].
