@@ -159,11 +159,11 @@ trait AprilWeatherStation extends WeatherStation {
 
   def temperature: Temperature = Incubator
     .stub[Temperature]
-    .bind(_.value).to(temperatureValue)
+    .bind(_.value).to(value)
     .bind(_.unit).to("˚ Celsius")
     .breed
 
-  private def temperatureValue: Double =
+  private def value: Double =
     ThreadLocalRandom.current.nextDouble(5D, 25D)
 }
 ```
@@ -176,27 +176,27 @@ We have already taken advantage of this feature in the `ClockModule` above.
 
 In the implementation of the `temperature` method, we're breeding a
 neuron of the type `Temperature` where its `value` value is bound to a _by-name
-parameter_ which calls `temperatureValue` to compute a random temperature 
+parameter_ which calls `value` to compute a random temperature 
 between 5˚ and 25˚ Celsius inclusive/exclusive.
 Also, the `unit` value is bound to another by-name parameter which yields the 
 string literal `"˚ Celsius"`.
 
-Because of the `val` defintions, the behavior is that any `Temperature`
+Because of the `val` definitions, the behavior is that any `Temperature`
 instance will compute a random temperature value just in time upon the first 
 access to its `value` value and cache it for subsequent calls.
 If you wanted the temperature value to be computed eagerly when the temperature 
 neuron is breeded instead, you could write the following:
 
     def temperature: Temperature = {
-      val value = temperatureValue
+      val _value = value
       Incubator
         .stub[Temperature]
-        .bind(_.value).to(value)
+        .bind(_.value).to(_value)
         .bind(_.unit).to("˚ Celsius")
         .breed
     }
 
-Note that the by-name parameter of the `to(value)` call is now precomputed.
+Note that the by-name parameter of the `to(_value)` call is now precomputed.
 Note also that we did not have to change the `Temperature` interface to alter
 the behavior!
 

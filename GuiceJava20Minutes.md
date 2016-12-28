@@ -223,23 +223,21 @@ Without this call, Guice would not know how to create instances of the neuron in
 `NeuronFormatter` at runtime.
 Removing this call results in the following exception when creating the Guice `Injector` in the `GreetingModuleTest`:
 
-```java
-com.google.inject.CreationException: Guice creation errors:
-
-1) No implementation for global.namespace.neuron.di.guice.java.test.NeuronGreeting was bound.
-  at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:28)
-
-2) No implementation for global.namespace.neuron.di.guice.java.test.NeuronFormatter was bound.
-  at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:29)
-
-2 errors
-
-	at com.google.inject.internal.Errors.throwCreationExceptionIfErrorsExist(Errors.java:435)
-	at com.google.inject.internal.InternalInjectorCreator.initializeStatically(InternalInjectorCreator.java:154)
-	at com.google.inject.internal.InternalInjectorCreator.build(InternalInjectorCreator.java:106)
-	at com.google.inject.Guice.createInjector(Guice.java:95)
-...
-```
+    com.google.inject.CreationException: Guice creation errors:
+    
+    1) No implementation for global.namespace.neuron.di.guice.java.test.NeuronGreeting was bound.
+      at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:28)
+    
+    2) No implementation for global.namespace.neuron.di.guice.java.test.NeuronFormatter was bound.
+      at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:29)
+    
+    2 errors
+    
+        at com.google.inject.internal.Errors.throwCreationExceptionIfErrorsExist(Errors.java:435)
+        at com.google.inject.internal.InternalInjectorCreator.initializeStatically(InternalInjectorCreator.java:154)
+        at com.google.inject.internal.InternalInjectorCreator.build(InternalInjectorCreator.java:106)
+        at com.google.inject.Guice.createInjector(Guice.java:95)
+    ...
 
 Finally, we can test the `NeuronGreetingModule`:
 

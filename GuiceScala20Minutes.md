@@ -131,9 +131,9 @@ So here's the implementation of the `Greeting` trait using Neuron DI:
 @Neuron
 trait NeuronGreeting extends Greeting {
 
-  val _formatter: Formatter
+  val formatter: Formatter
 
-  def message(entity: String): String = _formatter format entity
+  def message(entity: String): String = formatter format entity
 }
 ```
 
@@ -147,7 +147,7 @@ Let's have a closer look at the annotation:
 A class or trait annotated with `@Neuron` is called a "neuron class" or "neuron trait". 
 The annotation signals that the neuron class or trait is subject to dependency injection.
 Within a neuron class or trait, any abstract, parameterless `def` or `val` declaration is called a "synapse value".
-No special annotation is required for synapse values however, so in this example, `_formatter` is a synapse value. 
+No special annotation is required for synapse values however, so in this example, `formatter` is a synapse value. 
 Synapse values are the injection points in Neuron DI, so Neuron DI will resolve and return an instance of the return 
 type when the value is accessed.
 As an implication of this design, all dependency resolution is inherently lazy.
@@ -166,11 +166,10 @@ trait NeuronFormatter extends Formatter {
 }
 ```
 
-This should not surprise you anymore:
 Again, `NeuronFormatter` is a trait because it allows us to use it as a mix-in.
 Just as before, the `@Neuron` annotation is applied to signal that Neuron DI should take care of lazy 
 dependency resolution.
-The only notable difference is the usage of the `@Named("format")` annotation on the synapse value `_format` 
+The most notable difference is the usage of the `@Named("format")` annotation on the synapse value `_format` 
 instead of the constructor parameter `GuiceFormatter(String)`.
 
 Next, let's look at the changes required in the Guice module:
@@ -193,23 +192,21 @@ Without this call, Guice would not know how to create instances of the neuron tr
 `NeuronFormatter` at runtime.
 Removing this call results in the following exception when creating the Guice `Injector` in the `GreetingModuleSpec`:
 
-```scala
-com.google.inject.CreationException: Guice creation errors:
-
-1) No implementation for global.namespace.neuron.di.guice.java.test.NeuronGreeting was bound.
-  at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:28)
-
-2) No implementation for global.namespace.neuron.di.guice.java.test.NeuronFormatter was bound.
-  at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:29)
-
-2 errors
-
-	at com.google.inject.internal.Errors.throwCreationExceptionIfErrorsExist(Errors.java:435)
-	at com.google.inject.internal.InternalInjectorCreator.initializeStatically(InternalInjectorCreator.java:154)
-	at com.google.inject.internal.InternalInjectorCreator.build(InternalInjectorCreator.java:106)
-	at com.google.inject.Guice.createInjector(Guice.java:95)
-...
-```
+    com.google.inject.CreationException: Guice creation errors:
+    
+    1) No implementation for global.namespace.neuron.di.guice.java.test.NeuronGreeting was bound.
+      at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:28)
+    
+    2) No implementation for global.namespace.neuron.di.guice.java.test.NeuronFormatter was bound.
+      at global.namespace.neuron.di.guice.java.test.NeuronGreetingModule.configure(NeuronGreetingModule.java:29)
+    
+    2 errors
+    
+        at com.google.inject.internal.Errors.throwCreationExceptionIfErrorsExist(Errors.java:435)
+        at com.google.inject.internal.InternalInjectorCreator.initializeStatically(InternalInjectorCreator.java:154)
+        at com.google.inject.internal.InternalInjectorCreator.build(InternalInjectorCreator.java:106)
+        at com.google.inject.Guice.createInjector(Guice.java:95)
+    ...
 
 Finally, we can test the `NeuronGreetingModule`:
 

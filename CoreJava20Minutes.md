@@ -170,12 +170,12 @@ interface AprilWeatherStation extends WeatherStation {
     default Temperature temperature() {
         return Incubator
                 .stub(Temperature.class)
-                .bind(Temperature::value).to(this::temperatureValue)
+                .bind(Temperature::value).to(this::value)
                 .bind(Temperature::unit).to("˚ Celsius")
                 .breed();
     }
 
-    default double temperatureValue() {
+    default double value() {
         return ThreadLocalRandom.current().nextDouble(5D, 25D);
     }
 }
@@ -189,7 +189,7 @@ We have already taken advantage of this feature in the `ClockModule` above.
 
 In the default implementation of the `temperature()` method, we're breeding a 
 neuron of the type `Temperature` where its `value()` method is bound to a 
-method reference which calls `temperatureValue()` to compute a random 
+method reference which calls `value()` to compute a random 
 temperature between 5˚ and 25˚ Celsius inclusive/exclusive.
 Also, the `unit()` method is bound to the string literal `"˚ Celsius"`.
 
@@ -201,11 +201,11 @@ neuron is breeded instead, you could write the following:
 
     return Incubator
             .stub(Temperature.class)
-            .bind(Temperature::value).to(temperatureValue())
+            .bind(Temperature::value).to(value())
             .bind(Temperature::unit).to("˚ Celsius")
             .breed();
 
-Note that there is no lambda expression in the `to(temperatureValue())` call.
+Note that there is no lambda expression in the `to(value())` call.
 Note also that we did not have to change the `Temperature` interface to alter 
 the behavior!
 
