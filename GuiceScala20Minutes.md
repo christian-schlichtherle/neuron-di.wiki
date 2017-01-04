@@ -160,16 +160,16 @@ trait NeuronFormatter extends Formatter {
 
   private type Named = javax.inject.Named @getter
 
-  @Named("format") val _format: String
+  @Named("format") val theFormat: String
 
-  def format(args: AnyRef*): String = String.format(_format, args: _*)
+  def format(args: AnyRef*): String = String.format(theFormat, args: _*)
 }
 ```
 
 Again, `NeuronFormatter` is a trait because it allows us to use it as a mix-in.
 Just as before, the `@Neuron` annotation is applied to signal that Neuron DI should take care of lazy 
 dependency resolution.
-The most notable difference is the usage of the `@Named("format")` annotation on the synapse value `_format` 
+The most notable difference is the usage of the `@Named("format")` annotation on the synapse value `theFormat` 
 instead of the constructor parameter `GuiceFormatter(String)`.
 
 Next, let's look at the changes required in the Guice module:
