@@ -33,9 +33,9 @@ So this feature closes a gap between Java and Scala.
 In order to fail early, Neuron DI examines dependency bindings as soon as possible:
 For example, if an application does not bind a dependency, then Neuron DI will report an error.
 This happens at runtime by throwing an exception when instantiating the Neuron type, called _breeding a neuron_.
-Scala applications can also use a feature called _auto-wiring_:
-With auto-wiring, the Scala compiler will automatically bind dependencies based on their name and type and report an 
-error if a dependency is missing or it's type doesn't match.
+Scala applications can also use a feature called _compile-time auto-wiring_:
+With compile-time auto-wiring, the Scala compiler will look up dependencies in the current scope by their name,
+bind them to the synapse method and report an error if no dependency can be found or it's type isn't assignment-compatible. 
 
 ## Combinable with JSR 330
 
