@@ -214,7 +214,7 @@ trait AprilWeatherStation extends WeatherStation {
 
 Note how much simpler the wiring statement is:
 You don't have to specify any bindings at all.
-Instead, the statement `wire[Temperature]` (a macro call) tells the incubator to bind any synapse methods or 
+Instead, the statement `wire[Temperature]` (actually a macro call) tells the incubator to bind any synapse methods or 
 synapse values of the neuron trait `Temperature` to equal named values in the current scope.  
 The value to be bound will be looked up in the current scope and can be a `def` or a `val`, as long as its name equals 
 and its type is assignment-compatible to the synapse method or synapse value!
