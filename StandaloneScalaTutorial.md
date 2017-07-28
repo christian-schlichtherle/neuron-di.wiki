@@ -228,5 +228,5 @@ If no such member is found however, an exception is thrown at compile-time.
 
 That's it, now you are ready to master Neuron DI for Scala!
 
-[Macro Paradise]: http://docs.scala-lang.org/overviews/macros/paradise
+[Macro Paradise]: https://docs.scala-lang.org/overviews/macros/paradise.html
 [Releases]: https://github.com/christian-schlichtherle/neuron-di/releases/latest
