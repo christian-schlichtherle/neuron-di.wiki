@@ -3,8 +3,7 @@ Use the sidebar on the right for navigating topics.
 This wiki is work in progress.
 Any feedback and contributions are welcome.
 
-First, please read [project setup](ProjectSetup).
-
+Please read the [project setup](ProjectSetup) page first.
 Next, please select a tutorial based on your application environment and programming language:
 
 <table>
