@@ -4,7 +4,7 @@ To setup a project for using Neuron DI, it's generally required to add a single 
 If your project is using Scala, it's also required to add the [Macro Paradise] plugin to the Scala compiler.
 If your project is using SBT, both can be easily done by applying the Neuron DI SBT Plugin to your project.
 
-## With SBT
+## Project Setup With SBT
 
 Assuming Neuron DI 5.2.1 is still the [latest release], add the following line to `project/plugins.sbt`:
 
@@ -47,7 +47,7 @@ The latter plugin modifies the project definition as follows:
    (which is also added by the `PlayForScala` plugin). 
 1. It adds the Macro Paradise plugin to the Scala compiler.
 
-## Without SBT
+## Project Setup Without SBT
 
 If your project is not built using SBT, you need to manually apply these steps. 
 The following assumes that your project is built using Maven.
@@ -85,22 +85,15 @@ to your build, identified as Maven coordinates:
     </tbody>
 </table>
 
-For example, to use Neuron DI in an application using Guice, your `pom.xml` file should contain the following lines:
+For example, to use Neuron DI in a Java application using Guice, your `pom.xml` file should contain the following XML 
+element in the element with the path `/project/dependencies`:
 
 ```xml
-<project    xmlns="http://maven.apache.org/POM/4.0.0" 
-            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-            xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <dependencies>
-        <dependency>
-            <groupId>global.namespace.neuron-di</groupId>
-            <artifactId>neuron-di-guice</artifactId>
-            <version>5.2.1</version>
-        </dependency>
-        ...
-    </dependencies>
-    ...
-</project>
+<dependency>
+    <groupId>global.namespace.neuron-di</groupId>
+    <artifactId>neuron-di-guice</artifactId>
+    <version>5.2.1</version>
+</dependency>
 ```
 
 This adds a dependency on Neuron DI @ Guice For Scala 5.2.1 and its transitive dependency Guice 4.1.0. 
@@ -109,7 +102,10 @@ This adds a dependency on Neuron DI @ Guice For Scala 5.2.1 and its transitive d
 
 Last but not least, if your project is using Scala, you need to add the Macro Paradise plugin to the Scala compiler or 
 otherwise it would not understand the `@Neuron` and `@Caching` annotations in the Scala API of Neuron DI.
-Follow the instructions on [this page][Macro Paradise] to do so.
+Note that the plugin is solely required for compiling your Scala source code:
+It's **not** a runtime dependency of the compiled byte code!
+
+Follow the instructions on [this page][Macro Paradise] to add the plugin to the Scala compiler.
 
 [Macro Paradise]: https://docs.scala-lang.org/overviews/macros/paradise.html
 [Latest Release]: https://github.com/christian-schlichtherle/neuron-di/releases/latest

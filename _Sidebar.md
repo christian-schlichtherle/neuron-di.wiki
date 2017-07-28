@@ -1,5 +1,6 @@
 + [[Home]]
 + [Features and Benefits](Features)
++ [Project Setup](ProjectSetup)
 + Tutorials
     + [Neuron DI for Java](StandaloneJavaTutorial)
     + [Neuron DI for Scala](StandaloneScalaTutorial)

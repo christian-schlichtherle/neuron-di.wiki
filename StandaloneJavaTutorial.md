@@ -1,12 +1,6 @@
 # Neuron DI for Java Tutorial
 
-Assuming version 5.2.1 is still current (see [releases]), you need to add the following Maven coordinates to your build:
-
-    <dependency>
-        <groupId>global.namespace.neuron-di</groupId>
-        <artifactId>neuron-di</artifactId>
-        <version>5.2.1</version>
-    </dependency>
+Please read the [project setup](ProjectSetup) page first.
 
 Next, import the API of Neuron DI for Java:
 

@@ -1,16 +1,6 @@
 # Neuron DI for Scala Tutorial
 
-## Macro Paradise
-
-For compiling code using the Neuron DI for Scala API, you need to add the Macro&nbsp;Paradise plugin to the Scala 
-compiler.
-You only need to add this plugin when compiling your source code - it is not a runtime dependency of your byte code.
-For more information, please refer to the documentation for [Macro Paradise]. 
-
-Next, assuming version 5.2.1 is still current (see [releases]), you need to add the following dependency to your SBT 
-build:
-
-    "global.namespace.neuron-di" %% "neuron-di-scala" % "5.2.1"
+Please read the [project setup](ProjectSetup) page first.
 
 Next, import the API of Neuron DI for Scala:
 

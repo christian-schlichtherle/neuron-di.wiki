@@ -3,7 +3,9 @@ Use the sidebar on the right for navigating topics.
 This wiki is work in progress.
 Any feedback and contributions are welcome.
 
-Please select a tutorial based on your application environment and programming language:
+First, please read [project setup](ProjectSetup).
+
+Next, please select a tutorial based on your application environment and programming language:
 
 <table>
     <thead>
