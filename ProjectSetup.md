@@ -24,13 +24,13 @@ environment and programming language:
     <tbody>
         <tr>
             <th>Standalone</th>
-            <td>NeuronDIForJavaPlugin</td>
-            <td>NeuronDIForScalaPlugin</td>
+            <td><a href="NeuronDIForJavaTutorial">NeuronDIForJavaPlugin</a></td>
+            <td><a href="NeuronDIForScalaTutorial">NeuronDIForScalaPlugin</a></td>
         </tr>
         <tr>
             <th>Guice</th>
-            <td>NeuronDIAtGuiceForJavaPlugin</td>
-            <td>NeuronDIAtGuiceForScalaPlugin</td>
+            <td><a href="NeuronDIAtGuiceForJavaTutorial">NeuronDIAtGuiceForJavaPlugin</a></td>
+            <td><a href="NeuronDIAtGuiceForScalaTutorial">NeuronDIAtGuiceForScalaPlugin</a></td>
         </tr>
     </tbody>
 </table>
