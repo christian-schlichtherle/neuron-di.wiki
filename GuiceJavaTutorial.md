@@ -1,4 +1,4 @@
-# Neuron DI @ Guice for Java in 20 Minutes
+# Neuron DI @ Guice for Java Tutorial
 
 This tutorial explains how to use Neuron DI @ Guice for Java.
 It is assumed that you are already familiar with [Guice][1].
@@ -251,5 +251,5 @@ public class NeuronGreetingModuleTest extends GreetingModuleTest {
 
 [1]: https://github.com/google/guice
 [2]: https://github.com/google/guice/wiki
-[3]: CoreJava15Minutes
+[3]: StandaloneJavaTutorial
 [4]: https://jcp.org/en/jsr/detail?id=330

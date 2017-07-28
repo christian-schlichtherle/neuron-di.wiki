@@ -16,13 +16,13 @@ Please select a tutorial based on your application environment and programming l
     <tbody>
         <tr>
             <th>Standalone</th>
-            <td><a href="CoreJava20Minutes">Neuron DI for Java</a></td>
-            <td><a href="CoreScala20Minutes">Neuron DI for Scala</a></td>
+            <td><a href="StandaloneJavaTutorial">Neuron DI for Java</a></td>
+            <td><a href="StandaloneScalaTutorial">Neuron DI for Scala</a></td>
         </tr>
         <tr>
             <th>Guice</th>
-            <td><a href="GuiceJava20Minutes">Neuron DI @ Guice for Java</a></td>
-            <td><a href="GuiceScala20Minutes">Neuron DI @ Guice for Scala</a></td>
+            <td><a href="GuiceJavaTutorial">Neuron DI @ Guice for Java</a></td>
+            <td><a href="GuiceScalaTutorial">Neuron DI @ Guice for Scala</a></td>
         </tr>
     </tbody>
 </table>

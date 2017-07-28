@@ -1,4 +1,4 @@
-# Neuron DI @ Guice for Scala in 20 Minutes
+# Neuron DI @ Guice for Scala Tutorial
 
 This tutorial explains how to use Neuron DI @ Guice for Scala.
 It is assumed that you are already familiar with [Guice][1].
@@ -219,5 +219,5 @@ class NeuronGreetingModuleSpec extends GreetingModuleSpec {
 
 [1]: https://github.com/google/guice
 [2]: https://github.com/google/guice/wiki
-[3]: CoreScala15Minutes
+[3]: StandaloneScalaTutorial
 [4]: https://jcp.org/en/jsr/detail?id=330

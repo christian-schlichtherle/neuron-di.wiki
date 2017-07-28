@@ -1,4 +1,4 @@
-# Neuron DI for Java in 20 minutes
+# Neuron DI for Java Tutorial
 
 Assuming version 5.1 is still current (see [releases]), you need to add the following Maven coordinates to your build:
 
