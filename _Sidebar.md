@@ -1,6 +1,6 @@
 + [[Home]]
 + [Features and Benefits](Features)
-+ Getting Started in 20 Minutes
++ Tutorials
     + [Neuron DI for Java](CoreJava20Minutes)
     + [Neuron DI for Scala](CoreScala20Minutes)
     + [Neuron DI @ Guice for Java](GuiceJava20Minutes)

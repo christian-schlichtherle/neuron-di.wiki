@@ -1,9 +1,28 @@
 Welcome to the Neuron DI Wiki.
 Use the sidebar on the right for navigating topics.
-This wiki is work in progress, so please check back whenever required.
-Any feedback and contributions are welcome, too.
+This wiki is work in progress.
+Any feedback and contributions are welcome.
 
-If you want to use Neuron DI standalone, start with [Neuron DI for Java](CoreJava20Minutes) or [Neuron DI for Scala](CoreScala20Minutes).
+Please select a tutorial based on your application environment and programming language:
 
-If you want to use Neuron DI with Guice, start with [Neuron DI @ Guice for Java](GuiceJava20Minutes) or
-[Neuron DI @ Guice for Scala](GuiceScala20Minutes).
+<table>
+    <thead>
+        <tr>
+            <th/>
+            <th>Java</th>
+            <th>Scala</th>
+        <tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Standalone</th>
+            <td><a href="CoreJava20Minutes">Neuron DI for Java</a></td>
+            <td><a href="CoreScala20Minutes">Neuron DI for Scala</a></td>
+        </tr>
+        <tr>
+            <th>Guice</th>
+            <td><a href="GuiceJava20Minutes">Neuron DI @ Guice for Java</a></td>
+            <td><a href="GuiceScala20Minutes">Neuron DI @ Guice for Scala</a></td>
+        </tr>
+    </tbody>
+</table>
