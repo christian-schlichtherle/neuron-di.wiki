@@ -53,7 +53,7 @@ The API of Neuron DI has been designed to have a minimal footprint:
 For example, in order to use Neuron DI for Java you only need to know the two annotation interfaces `@Neuron` and 
 `@Caching` and the utility class `Incubator`.
 When using Neuron DI for Scala, things are even easier thanks to auto-wiring and the Scala language:
-Here you really only need to know the annotation interface `@Neuron` and the `neuron[T]` macro.
+Here you really only need to know the annotation interface `@Neuron` and the `wire[T]` macro.
 Of course it will be beneficial to learn about the rest, but there isn't really a lot more to know.
 
 ## Fast and Easy to Scale
