@@ -1,6 +1,6 @@
-Welcome to the Neuron DI wiki.
+Welcome to the Neuron DI Wiki.
 Use the sidebar on the right for navigating topics.
-This Wiki is work in progress, so please check back whenever required.
+This wiki is work in progress, so please check back whenever required.
 Any feedback and contributions are welcome, too.
 
 If you want to use Neuron DI standalone, start with [Neuron DI for Java](CoreJava20Minutes) or [Neuron DI for Scala](CoreScala20Minutes).
