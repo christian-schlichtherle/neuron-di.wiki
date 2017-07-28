@@ -244,4 +244,4 @@ Then again, any synapse method explicitly bound using `bind(*).to(*)` will not b
 
 That's it, now you are ready to master Neuron DI for Java!
 
-[Releases]: https://github.com/christian-schlichtherle/neuron-di/releases
+[Releases]: https://github.com/christian-schlichtherle/neuron-di/releases/latest
