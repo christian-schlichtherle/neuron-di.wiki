@@ -105,7 +105,7 @@ Lets go through this in detail again:
 + Because the interface and implementation classes are the same, the `bind(...).toNeuronClass(...)` statement can be 
   simplified to a single `bindNeuronClass(...)` call as shown in the comment.
 + `GreetingService` is a non-abstract class with a default constructor, so Guice will figure a Just-in-time binding for 
-  it and no binding statement is required in this module. 
+  it and hence no binding statement is required in this module. 
 + The Play framework provides a built-in binding for the `Langs` class, so again, no binding statement is required in 
   this module.     
 
