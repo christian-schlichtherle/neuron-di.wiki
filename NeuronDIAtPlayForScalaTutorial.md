@@ -111,6 +111,8 @@ Lets go through this in detail again:
 
 That's all it needs to use Neuron DI in a Play for Scala application with the Guice framework.
 For more details, please read the [Neuron DI @ Guice For Scala Tutorial].
+The full source code for this tutorial is 
+[available on github](https://github.com/christian-schlichtherle/neuron-di-at-play-for-scala.g8).
 
 [Guice]: https://github.com/google/guice
 [Guice Wiki]: https://github.com/google/guice/wiki
