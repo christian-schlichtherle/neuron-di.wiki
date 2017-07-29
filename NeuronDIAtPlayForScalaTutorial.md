@@ -1,11 +1,11 @@
 # Neuron DI @ Play For Scala Tutorial
 
-This tutorial explains how to use Neuron DI in a [Play for Scala] application with the Guice framework.
-It is assumed that you are already familiar with [Guice].
+This tutorial explains how to use Neuron DI in a [Play for Scala] application with the [Guice] framework.
+It is assumed that you are already familiar with Guice.
 If not, please consult the [Guice Wiki] first.
 You do not need to be familiar with Neuron DI yet.
-Unlike other tutorials however, this page is not a proper introduction to Neuron DI, so reading the 
-[Neuron DI @ Guice For Scala Tutorial](NeuronDIAtGuiceForScalaTutorial) afterwards is recommended.
+Unlike other tutorials however, this page is not a comprehensive introduction to Neuron DI, so reading the 
+[Neuron DI @ Guice For Scala Tutorial] afterwards is recommended.
 
 Please read the [project setup](ProjectSetup) page first.
 Make sure your project enables the `NeuronDIAtGuiceForScalaPlugin`, e.g. like this:
@@ -15,7 +15,6 @@ lazy val root = (project in file(".")).enablePlugins(PlayScala, NeuronDIAtGuiceF
 ```
 
 Note that there is no specific plugin for Neuron DI @ Play For Scala - it's not required.
-
 Now let's write a controller which has its dependencies injected by Neuron DI:
 
 ```scala
@@ -54,7 +53,7 @@ trait GreeterController extends BaseController {
 }
 ```
 
-At first sight, this doesn't look very different from traditional JSR-330 DI.
+At first sight, this doesn't look very different from traditional DI with JSR-330:
 In a JSR-330 framework like Guice, this would be a class with a constructor with two parameters of the type 
 `GreetingService` and `Langs` and an `@Inject` annotation. 
 Let's go through this in detail:
@@ -70,7 +69,7 @@ Let's go through this in detail:
   and `langs: Langs`.
   Such methods are called _synapse methods_ because, in analogy with biology, that's were neuron classes make contact 
   with their dependencies.
-+ If you wanted any of these dependencies to be cached for reuse you could simply change their definition from `def` to 
++ If you want any of these dependencies to be cached for reuse you could simply change their definition from `def` to 
   `val` or declare them as a singleton using the Guice binding DSL (domain specific language). 
 + `greetingsList` is defined as a `lazy val` instead of `val`.
   As with any Scala trait, this is critical or otherwise this value would be initialized before Neuron DI could even
@@ -96,22 +95,24 @@ class Module extends NeuronModule {
 
 Lets go through this in detail again:
 
-+ The import statement makes the Scala API of Neuron DI @ Guice available.
-+ Note that the class is called `Module` and it's placed in the default package.
-  This the exact name where the Play framework expects the application to put a custom Guice module, if any.
++ The `import global.namespace.neuron.di.guice.scala._` statement makes the Scala API of Neuron DI @ Guice available.
++ The class is called `Module` and it's placed in the default package.
+  This is the exact name where the Play framework expects the application to put a custom Guice module, if any.
 + The class extends `NeuronModule`.
-  Together with the previous import statement, this is required to make the custom binding DSL available.
-+ The single `bind...toNeuronClass` statement binds the trait `GreeterController` to itself as a neuron class.
+  Together with the import statement, this is required to make the custom binding DSL available.
++ The single `bind(...).toNeuronClass(...)` statement binds the trait `GreeterController` to itself as a neuron class.
   This is required to make Guice aware that `GreeterController` needs to be instantiated and wired by Neuron DI.
-+ Because the interface and implementation classes are the same, the `bind...toNeuronClass` statement can be 
-  simplified to a single `bindNeuronClass...` call as shown in the comment.
-+ The `GreetingService` class has a default constructor, so Guice will figure a Just-in-time binding for it.
-  Hence, no binding statement is required in this module. 
-+ A built-in binding for the `Langs` class is already provided by the Play framework, so again, no binding statement
-  is required in this module.     
++ Because the interface and implementation classes are the same, the `bind(...).toNeuronClass(...)` statement can be 
+  simplified to a single `bindNeuronClass(...)` call as shown in the comment.
++ `GreetingService` is a non-abstract class with a default constructor, so Guice will figure a Just-in-time binding for 
+  it and no binding statement is required in this module. 
++ The Play framework provides a built-in binding for the `Langs` class, so again, no binding statement is required in 
+  this module.     
 
 That's all it needs to use Neuron DI in a Play for Scala application with the Guice framework.
+For more details, please read the [Neuron DI @ Guice For Scala Tutorial].
 
 [Guice]: https://github.com/google/guice
 [Guice Wiki]: https://github.com/google/guice/wiki
 [Play for Scala]: https://www.playframework.com/documentation/latest/ScalaHome 
+[Neuron DI @ Guice For Scala Tutorial]: NeuronDIAtGuiceForScalaTutorial

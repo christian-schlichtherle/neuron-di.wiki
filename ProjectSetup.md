@@ -37,10 +37,12 @@ environment and programming language:
         <tr>
             <th>Play</th>
             <td>TODO</td>
-            <td><a href="NeuronDIAtPlayForScalaTutorial">NeuronDIAtGuiceForScalaPlugin</a></td>
+            <td><a href="NeuronDIAtPlayForScalaTutorial">NeuronDIAtGuiceForScalaPlugin</a><sup>*</sup></td>
         </tr>
     </tbody>
 </table>
+
+<sup>*</sup> There is no specific plugin for Play. 
 
 For example, to use Neuron DI in an application using Play For Scala with Guice, your `build.sbt` file should contain 
 the following line:
@@ -60,7 +62,7 @@ The latter plugin modifies the project definition as follows:
 If your project is not built using SBT, you need to manually apply these steps. 
 The following assumes that your project is built using Maven.
 
-### Adding A Dependeny on Neuron DI
+### Adding A Dependeny On Neuron DI
 
 Depending on your application environment and programming language, you need to add one of the following dependencies 
 to your build, identified as Maven coordinates:
@@ -106,7 +108,7 @@ element in the element with the path `/project/dependencies`:
 
 This adds a dependency on Neuron DI @ Guice For Scala 5.2.1 and its transitive dependency Guice 4.1.0. 
 
-### Adding the Macro Paradise plugin to the Scala compiler
+### Adding The Macro Paradise Plugin
 
 Last but not least, if your project is using Scala, you need to add the Macro Paradise plugin to the Scala compiler or 
 otherwise it would not understand the `@Neuron` and `@Caching` annotations in the Scala API of Neuron DI.
