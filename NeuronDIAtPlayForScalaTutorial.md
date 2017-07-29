@@ -100,9 +100,9 @@ Lets go through this in detail again:
   This is the exact name where the Play framework expects the application to put a custom Guice module, if any.
 + The class extends `NeuronModule`.
   Together with the import statement, this is required to make the custom binding DSL available.
-+ The single `bind(...).toNeuronClass(...)` statement binds the trait `GreeterController` to itself as a neuron class.
++ The single `bindClass(...).toNeuronClass(...)` statement binds the trait `GreeterController` to itself as a neuron class.
   This is required to make Guice aware that `GreeterController` needs to be instantiated and wired by Neuron DI.
-+ Because the interface and implementation classes are the same, the `bind(...).toNeuronClass(...)` statement can be 
++ Because the interface and implementation classes are the same, the `bindClass(...).toNeuronClass(...)` statement could be 
   simplified to a single `bindNeuronClass(...)` call as shown in the comment.
 + `GreetingService` is a non-abstract class with a default constructor, so Guice will figure a Just-in-time binding for 
   it and hence no binding statement is required in this module. 
