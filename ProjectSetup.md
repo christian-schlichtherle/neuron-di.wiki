@@ -8,7 +8,9 @@ If your project is using SBT, both can be easily done by applying the Neuron DI 
 
 Assuming Neuron DI 5.2.1 is still the [latest release], add the following line to `project/plugins.sbt`:
 
-    addSbtPlugin("global.namespace.neuron-di" % "neuron-di-sbt-plugin" % "5.2.1")
+```scala
+addSbtPlugin("global.namespace.neuron-di" % "neuron-di-sbt-plugin" % "5.2.1")
+```
 
 Next, in `build.sbt`, you need to add one of the following plugins to your project, depending on the application 
 environment and programming language: 
@@ -32,19 +34,25 @@ environment and programming language:
             <td><a href="NeuronDIAtGuiceForJavaTutorial">NeuronDIAtGuiceForJavaPlugin</a></td>
             <td><a href="NeuronDIAtGuiceForScalaTutorial">NeuronDIAtGuiceForScalaPlugin</a></td>
         </tr>
+        <tr>
+            <th>Play</th>
+            <td>TODO</td>
+            <td><a href="NeuronDIAtPlayForScalaTutorial">NeuronDIAtGuiceForScalaPlugin</a></td>
+        </tr>
     </tbody>
 </table>
 
 For example, to use Neuron DI in an application using Play For Scala with Guice, your `build.sbt` file should contain 
 the following line:
 
-    lazy val root = (project in file(".")).enablePlugins(PlayScala, NeuronDIAtGuiceForScalaPlugin)
+```scala
+lazy val root = (project in file(".")).enablePlugins(PlayScala, NeuronDIAtGuiceForScalaPlugin)
+```
 
 Note that this project definition enables two plugins, `PlayForScala` and `NeuronDIAtGuiceForScalaPlugin`.
 The latter plugin modifies the project definition as follows:
 
-1. It adds a dependency on Neuron DI @ Guice For Scala 5.2.1 and its transitive dependency Guice 4.1.0 
-   (which is also added by the `PlayForScala` plugin). 
+1. It adds a dependency on Neuron DI @ Guice For Scala 5.2.1 and its transitive dependency Guice 4.1.0. 
 1. It adds the Macro Paradise plugin to the Scala compiler.
 
 ## Project Setup Without SBT

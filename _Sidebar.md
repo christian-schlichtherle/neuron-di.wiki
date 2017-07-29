@@ -6,3 +6,4 @@
     + [Neuron DI for Scala](NeuronDIForScalaTutorial)
     + [Neuron DI @ Guice for Java](NeuronDIAtGuiceForJavaTutorial)
     + [Neuron DI @ Guice for Scala](NeuronDIAtGuiceForScalaTutorial)
+    + [Neuron DI @ Play for Scala](NeuronDIAtPlayForScalaTutorial)

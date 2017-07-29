@@ -25,5 +25,10 @@ Next, please select a tutorial based on your application environment and program
             <td><a href="NeuronDIAtGuiceForJavaTutorial">Neuron DI @ Guice for Java</a></td>
             <td><a href="NeuronDIAtGuiceForScalaTutorial">Neuron DI @ Guice for Scala</a></td>
         </tr>
+        <tr>
+            <th>Play</th>
+            <td>TODO</td>
+            <td><a href="NeuronDIAtPlayForScalaTutorial">Neuron DI @ Play for Scala</a></td>
+        </tr>
     </tbody>
 </table>
