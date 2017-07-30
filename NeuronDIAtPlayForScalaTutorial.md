@@ -6,7 +6,7 @@ If not, please consult the [Guice Wiki] first.
 You do not need to be familiar with Neuron DI yet.
 However, unlike other tutorials, this tutorial is not a comprehensive introduction to Neuron DI, so reading the 
 [Neuron DI @ Guice For Scala Tutorial] afterwards is recommended.
-The source code for this tutorial is [available on github](https://github.com/christian-schlichtherle/neuron-di-at-play-for-scala.g8).
+The source code for this tutorial is [available on github](https://github.com/christian-schlichtherle/neuron-di-at-play-for-scala-with-guice.g8).
 
 Please read the [project setup](ProjectSetup) page first.
 Make sure your project enables the `NeuronDIAtGuiceForScalaPlugin`, e.g. like this:
