@@ -1,3 +1,10 @@
+<div class="tabnav">
+<nav class="tabnav-tabs">
+<a href="#" class="tabnav-tab selected">Foo tab</a>
+<a href="#" class="tabnav-tab">Bar tab</a>
+</nav>
+</div>
+
 Welcome to the Neuron DI Wiki.
 Use the sidebar on the right for navigating topics.
 This wiki is work in progress.
