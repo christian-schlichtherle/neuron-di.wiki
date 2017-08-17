@@ -59,7 +59,7 @@ The latter plugin modifies the project definition as follows:
 
 ## Project Setup Without SBT
 
-If your project is not built using SBT, you need to manually apply these steps. 
+If your project is not built using SBT, you need to set it up manually.
 The following assumes that your project is built using Maven.
 
 ### Adding A Dependeny On Neuron DI
@@ -110,7 +110,7 @@ This adds a dependency on Neuron DI @ Guice For Scala 5.2.1 and its transitive d
 
 ### Adding The Macro Paradise Plugin
 
-Last but not least, if your project is using Scala, you need to add the Macro Paradise plugin to the Scala compiler or 
+If your project is using Scala, you also need to add the Macro Paradise plugin to the Scala compiler or 
 otherwise it would not understand the `@Neuron` and `@Caching` annotations in the Scala API of Neuron DI.
 Note that the plugin is solely required for compiling your Scala source code:
 It's **not** a runtime dependency of the compiled byte code!
