@@ -1,6 +1,6 @@
 # Sample Application in Java
 
-The following code showcases a canonical application for Neuron DI For Java.
+The following sample application is a canonical showcase for Neuron DI For Java.
 The target version is Neuron DI 6.0 - earlier versions will not work.
 
 ```java
