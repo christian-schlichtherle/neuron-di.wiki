@@ -1,4 +1,4 @@
-# Neuron DI for Scala Tutorial
+# Neuron DI for Scala - Tutorial
 
 Please read the [project setup](ProjectSetup) page first.
 
