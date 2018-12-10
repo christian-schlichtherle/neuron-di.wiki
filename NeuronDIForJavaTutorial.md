@@ -1,4 +1,4 @@
-# Neuron DI for Java Tutorial
+# Neuron DI For Java - Tutorial
 
 Please read the [project setup](ProjectSetup) page first.
 
