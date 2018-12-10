@@ -2,8 +2,10 @@
 + [Features and Benefits](Features)
 + [Project Setup](ProjectSetup)
 + Tutorials
-    + [Neuron DI for Java](NeuronDIForJavaTutorial)
-    + [Neuron DI for Scala](NeuronDIForScalaTutorial)
-    + [Neuron DI @ Guice for Java](NeuronDIAtGuiceForJavaTutorial)
-    + [Neuron DI @ Guice for Scala](NeuronDIAtGuiceForScalaTutorial)
-    + [Neuron DI @ Play for Scala](NeuronDIAtPlayForScalaTutorial)
+    + [Neuron DI For Java](NeuronDIForJavaTutorial)
+    + [Neuron DI For Scala](NeuronDIForScalaTutorial)
+    + [Neuron DI @ Guice For Java](NeuronDIAtGuiceForJavaTutorial)
+    + [Neuron DI @ Guice For Scala](NeuronDIAtGuiceForScalaTutorial)
+    + [Neuron DI @ Play For Scala](NeuronDIAtPlayForScalaTutorial)
++ Sample Applications
+    + [Neuron DI For Java](NeuronDIForJavaSampleApplication)
