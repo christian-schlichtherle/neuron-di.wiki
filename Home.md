@@ -17,18 +17,18 @@ Next, please select a tutorial based on your application environment and program
     <tbody>
         <tr>
             <th>Standalone</th>
-            <td><a href="NeuronDIForJavaTutorial">Neuron DI for Java</a></td>
-            <td><a href="NeuronDIForScalaTutorial">Neuron DI for Scala</a></td>
+            <td><a href="NeuronDIForJavaTutorial">Neuron DI For Java</a></td>
+            <td><a href="NeuronDIForScalaTutorial">Neuron DI For Scala</a></td>
         </tr>
         <tr>
             <th>Guice</th>
-            <td><a href="NeuronDIAtGuiceForJavaTutorial">Neuron DI @ Guice for Java</a></td>
-            <td><a href="NeuronDIAtGuiceForScalaTutorial">Neuron DI @ Guice for Scala</a></td>
+            <td><a href="NeuronDIAtGuiceForJavaTutorial">Neuron DI @ Guice For Java</a></td>
+            <td><a href="NeuronDIAtGuiceForScalaTutorial">Neuron DI @ Guice For Scala</a></td>
         </tr>
         <tr>
             <th>Play</th>
             <td>TODO</td>
-            <td><a href="NeuronDIAtPlayForScalaTutorial">Neuron DI @ Play for Scala</a></td>
+            <td><a href="NeuronDIAtPlayForScalaTutorial">Neuron DI @ Play For Scala</a></td>
         </tr>
     </tbody>
 </table>
