@@ -1,8 +1,8 @@
-# Neuron DI for Scala - Tutorial
+# Neuron DI For Scala - Tutorial
 
 Please read the [project setup](ProjectSetup) page first.
 
-Next, import the API of Neuron DI for Scala:
+Next, import the API of Neuron DI For Scala:
 
     import global.namespace.neuron.di.scala._
 
