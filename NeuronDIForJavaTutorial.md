@@ -2,7 +2,7 @@
 
 Please read the [project setup](ProjectSetup) page first.
 
-Next, import the API of Neuron DI for Java:
+Next, import the API of Neuron DI For Java:
 
     import global.namespace.neuron.di.java.*;
 
