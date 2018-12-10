@@ -1,6 +1,6 @@
 # Neuron DI @ Guice For Java - Tutorial
 
-This tutorial explains how to use Neuron DI @ Guice for Java.
+This tutorial explains how to use Neuron DI @ Guice For Java.
 It is assumed that you are already familiar with [Guice][1].
 If not, please consult the [Guice Wiki][2] first or consider using [Neuron DI for Java][3] standalone.
 
