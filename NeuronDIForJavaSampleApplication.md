@@ -1,4 +1,4 @@
-# Sample Application in Java
+# Neuron DI For Java - Sample Application
 
 The following sample application is a canonical showcase for Neuron DI For Java.
 The target version is Neuron DI 6.0 - earlier versions will not work.
