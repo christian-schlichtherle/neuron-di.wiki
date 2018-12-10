@@ -2,7 +2,7 @@
 
 This tutorial explains how to use Neuron DI @ Guice For Java.
 It is assumed that you are already familiar with [Guice][1].
-If not, please consult the [Guice Wiki][2] first or consider using [Neuron DI for Java][3] standalone.
+If not, please consult the [Guice Wiki][2] first or consider using [Neuron DI For Java][3] standalone.
 
 Neuron DI @ Guice provides an API which extends Guice with lazy dependency resolution and caching.
 It also extends the domain specific language (DSL) for Guice binding definitions to ease some pain.
