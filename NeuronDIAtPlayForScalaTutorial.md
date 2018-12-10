@@ -1,4 +1,4 @@
-# Neuron DI @ Play For Scala Tutorial
+# Neuron DI @ Play For Scala - Tutorial
 
 This tutorial explains how to use Neuron DI in a [Play for Scala] application with the [Guice] framework.
 It is assumed that you are already familiar with Guice.
