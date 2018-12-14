@@ -1,3 +1,5 @@
+# Neuron DI For Scala - Sample Application
+
 The following sample application is a canonical showcase for Neuron DI For Scala. The target version is Neuron DI 6.0.0 - earlier versions will not work:
 
 ```scala
