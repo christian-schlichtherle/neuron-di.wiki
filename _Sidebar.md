@@ -9,3 +9,4 @@
     + [Neuron DI @ Play For Scala](NeuronDIAtPlayForScalaTutorial)
 + Sample Applications
     + [Neuron DI For Java](NeuronDIForJavaSampleApplication)
+    + [Neuron DI For Scala](NeuronDIForScalaSampleApplication)
