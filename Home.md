@@ -38,3 +38,5 @@ Next, please select a tutorial based on your application environment and program
 
 ## Sample Applications
 
++ [Neuron DI For Java](NeuronDIForJavaSampleApplication)
++ [Neuron DI For Scala](NeuronDIForScalaSampleApplication)
