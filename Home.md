@@ -38,5 +38,8 @@ Next, please select a tutorial based on your application environment and program
 
 ## Sample Applications
 
+Please read the [project setup](ProjectSetup) page first.
+Next, please select a sample application based on your programming language:
+
 + [Neuron DI For Java](NeuronDIForJavaSampleApplication)
 + [Neuron DI For Scala](NeuronDIForScalaSampleApplication)
