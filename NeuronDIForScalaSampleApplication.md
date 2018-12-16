@@ -8,22 +8,6 @@ import java.util.function.Supplier
 
 import global.namespace.neuron.di.scala._
 
-val supplier = wire[Supplier[Int]]
-println(supplier.get)
-println(supplier.get)
-
-val random = wire[Random]
-println(random.get)
-println(random.get)
-
-val constant = wire[ConstantRandom]
-println(constant.get)
-println(constant.get)
-
-val neuron = wire[NeuronConstantRandom]
-println(neuron.get)
-println(neuron.get)
-
 trait Random extends Supplier[Int]
 
 trait ConstantRandom extends Random {
@@ -40,4 +24,20 @@ trait NeuronConstantRandom extends Random {
 
 // This is the common dependency:
 def get = ThreadLocalRandom.current.nextInt
+
+val supplier = wire[Supplier[Int]]
+println(supplier.get)
+println(supplier.get)
+
+val random = wire[Random]
+println(random.get)
+println(random.get)
+
+val constant = wire[ConstantRandom]
+println(constant.get)
+println(constant.get)
+
+val neuron = wire[NeuronConstantRandom]
+println(neuron.get)
+println(neuron.get)
 ```
