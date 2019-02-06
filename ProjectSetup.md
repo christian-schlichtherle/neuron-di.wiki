@@ -54,7 +54,7 @@ lazy val root = (project in file(".")).enablePlugins(PlayScala, NeuronDIAtGuiceF
 Note that this project definition enables two plugins, `PlayForScala` and `NeuronDIAtGuiceForScalaPlugin`.
 The latter plugin modifies the project definition as follows:
 
-1. It adds a dependency on Neuron DI @ Guice For Scala 5.3 and its transitive dependency Guice 4.1.0. 
+1. It adds a dependency on Neuron DI @ Guice For Scala 6.0 and its transitive dependency Guice 4.1.0. 
 1. It adds the Macro Paradise plugin to the Scala compiler.
 
 ## Project Setup Without SBT
