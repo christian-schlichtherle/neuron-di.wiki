@@ -6,10 +6,10 @@ If your project is using SBT, both can be easily done by applying the Neuron DI 
 
 ## Project Setup With SBT
 
-Assuming Neuron DI 6.0.0 is still the [latest release], add the following line to `project/plugins.sbt`:
+Assuming Neuron DI 6.0.1 is still the [latest release], add the following line to `project/plugins.sbt`:
 
 ```scala
-addSbtPlugin("global.namespace.neuron-di" % "neuron-di-sbt-plugin" % "6.0.0")
+addSbtPlugin("global.namespace.neuron-di" % "neuron-di-sbt-plugin" % "6.0.1")
 ```
 
 Next, in `build.sbt`, you need to add one of the following plugins to your project, depending on the application 
@@ -54,7 +54,7 @@ lazy val root = (project in file(".")).enablePlugins(PlayScala, NeuronDIAtGuiceF
 Note that this project definition enables two plugins, `PlayForScala` and `NeuronDIAtGuiceForScalaPlugin`.
 The latter plugin modifies the project definition as follows:
 
-1. It adds a dependency on Neuron DI @ Guice For Scala 6.0.0 and its transitive dependency Guice 4.1.0. 
+1. It adds a dependency on Neuron DI @ Guice For Scala 6.0.1 and its transitive dependency Guice 4.1.0. 
 1. It adds the Macro Paradise plugin to the Scala compiler.
 
 ## Project Setup Without SBT
@@ -78,18 +78,18 @@ to your build, identified as Maven coordinates:
     <tbody>
         <tr>
             <th>Standalone</th>
-            <td><a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di%22">global.namespace.neuron-di:neuron-di:6.0.0</a></td>
+            <td><a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di%22">global.namespace.neuron-di:neuron-di:6.0.1</a></td>
             <td>
-                2.11: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-scala_2.11%22">global.namespace.neuron-di:neuron-di-scala_2.11:6.0.0</a><br>
-                2.12: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-scala_2.12%22">global.namespace.neuron-di:neuron-di-scala_2.12:6.0.0</a>
+                2.11: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-scala_2.11%22">global.namespace.neuron-di:neuron-di-scala_2.11:6.0.1</a><br>
+                2.12: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-scala_2.12%22">global.namespace.neuron-di:neuron-di-scala_2.12:6.0.1</a>
             </td>
         </tr>
         <tr>
             <th>Guice</th>
-            <td><a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-guice%22">global.namespace.neuron-di:neuron-di-guice:6.0.0</a></td>
+            <td><a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-guice%22">global.namespace.neuron-di:neuron-di-guice:6.0.1</a></td>
             <td>
-                2.11: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-guice-scala_2.11%22">global.namespace.neuron-di:neuron-di-guice-scala_2.11:6.0.0</a><br>
-                2.12: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-guice-scala_2.12%22">global.namespace.neuron-di:neuron-di-guice-scala_2.12:6.0.0</a>
+                2.11: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-guice-scala_2.11%22">global.namespace.neuron-di:neuron-di-guice-scala_2.11:6.0.1</a><br>
+                2.12: <a href="https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22global.namespace.neuron-di%22%20AND%20a%3A%22neuron-di-guice-scala_2.12%22">global.namespace.neuron-di:neuron-di-guice-scala_2.12:6.0.1</a>
             </td>
         </tr>
     </tbody>
@@ -102,11 +102,11 @@ element in the element with the path `/project/dependencies`:
 <dependency>
     <groupId>global.namespace.neuron-di</groupId>
     <artifactId>neuron-di-guice</artifactId>
-    <version>6.0.0</version>
+    <version>6.0.1</version>
 </dependency>
 ```
 
-This adds a dependency on Neuron DI @ Guice For Scala 6.0.0 and its transitive dependency Guice 4.1.0. 
+This adds a dependency on Neuron DI @ Guice For Scala 6.0.1 and its transitive dependency Guice 4.1.0. 
 
 ### Adding The Macro Paradise Plugin
 
