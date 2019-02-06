@@ -195,7 +195,9 @@ Thus, we don't need to wire anything and can use the simplified breeding stateme
 `Incubator.breed(AprilWeatherStation.class)` instead of a more complex 
 `Incubator.wire(AprilWeatherStation.class).bind(AprilWeatherStation::now).to(Date::new).breed()`. 
 
-This is all nice and type-safe, but on a large production scale, the default behavior of `Incubator.breed(*)` won't 
+## Auto-wiring
+
+This is all nice and type-safe, but on a large scale, the default behavior of `Incubator.breed(*)` won't 
 do and then again writing statements of the form `Incubator.wire(*).bind(*).to(*)...breed()` all the time is quite 
 tedious.
 Therefore, Neuron DI also supports auto-wiring dependencies.
